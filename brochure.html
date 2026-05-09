@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>International Day of Light 2026 — AOP, University of Calcutta</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Exo+2:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #020b18;
+  --navy2: #040f22;
+  --navy3: #061428;
+  --cyan: #00f5ff;
+  --cyan2: #00d4e8;
+  --blue: #1a6fff;
+  --blue2: #0044cc;
+  --gold: #ffd700;
+  --gold2: #ffb300;
+  --violet: #a259ff;
+  --violet2: #7c3aed;
+  --electric: #00eeff;
+  --white: #e8f4ff;
+  --glass: rgba(0, 200, 255, 0.06);
+  --glass-border: rgba(0, 245, 255, 0.15);
+  --glow-cyan: 0 0 20px rgba(0,245,255,0.6), 0 0 60px rgba(0,245,255,0.2);
+  --glow-gold: 0 0 20px rgba(255,215,0,0.7), 0 0 50px rgba(255,180,0,0.3);
+  --glow-violet: 0 0 20px rgba(162,89,255,0.6), 0 0 50px rgba(124,58,237,0.3);
+  --glow-blue: 0 0 15px rgba(26,111,255,0.8), 0 0 40px rgba(0,68,204,0.3);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: 'Exo 2', sans-serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ===== CANVAS BACKGROUND ===== */
+#cosmos-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===== MAIN WRAPPER ===== */
+.brochure {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+
+/* ===== DECORATIVE SVG LINES ===== */
+.grid-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image:
+    linear-gradient(rgba(0,245,255,0.8) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,245,255,0.8) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ===== GLASS PANEL ===== */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.glass::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,245,255,0.5), transparent);
+}
+
+/* ===== SECTION DIVIDER ===== */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--violet), var(--gold), transparent);
+  margin: 60px 0;
+  opacity: 0.5;
+  position: relative;
+}
+.divider::after {
+  content: '◈';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--cyan);
+  font-size: 18px;
+  text-shadow: var(--glow-cyan);
+  background: var(--navy);
+  padding: 0 12px;
+}
+
+/* ============================================================
+   PANEL 1 — HERO COVER
+   ============================================================ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 40px 60px;
+  position: relative;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, rgba(0,245,255,0.15), rgba(162,89,255,0.15));
+  border: 1px solid rgba(0,245,255,0.3);
+  border-radius: 50px;
+  padding: 8px 28px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--cyan);
+  text-transform: uppercase;
+  margin-bottom: 40px;
+  text-shadow: var(--glow-cyan);
+  animation: pulse-badge 3s ease-in-out infinite;
+}
+@keyframes pulse-badge {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0,245,255,0.3); }
+  50% { box-shadow: 0 0 0 10px rgba(0,245,255,0); }
+}
+
+/* Holographic light orb */
+.light-orb {
+  width: 320px;
+  height: 320px;
+  margin: 0 auto 50px;
+  position: relative;
+}
+.orb-core {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, var(--cyan) 30%, var(--blue) 60%, transparent 80%);
+  box-shadow: 0 0 40px var(--cyan), 0 0 80px rgba(0,245,255,0.5), 0 0 160px rgba(0,100,255,0.3);
+  animation: orb-pulse 4s ease-in-out infinite;
+}
+@keyframes orb-pulse {
+  0%, 100% { transform: translate(-50%,-50%) scale(1); opacity: 1; }
+  50% { transform: translate(-50%,-50%) scale(1.15); opacity: 0.85; }
+}
+.orb-ring {
+  position: absolute;
+  top: 50%; left: 50%;
+  border-radius: 50%;
+  border: 1px solid;
+  animation: orb-ring-rotate linear infinite;
+}
+.orb-ring-1 {
+  width: 160px; height: 160px;
+  margin: -80px 0 0 -80px;
+  border-color: rgba(0,245,255,0.6);
+  animation-duration: 8s;
+  box-shadow: 0 0 10px rgba(0,245,255,0.3);
+}
+.orb-ring-2 {
+  width: 220px; height: 100px;
+  margin: -50px 0 0 -110px;
+  border-color: rgba(162,89,255,0.4);
+  animation-duration: 12s;
+  transform-origin: center;
+  transform: rotateX(70deg);
+}
+.orb-ring-3 {
+  width: 280px; height: 280px;
+  margin: -140px 0 0 -140px;
+  border-color: rgba(255,215,0,0.2);
+  animation-duration: 20s;
+  animation-direction: reverse;
+}
+.orb-ring-4 {
+  width: 320px; height: 320px;
+  margin: -160px 0 0 -160px;
+  border-color: rgba(0,245,255,0.1);
+  animation-duration: 30s;
+  border-style: dashed;
+}
+@keyframes orb-ring-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Laser beams from orb */
+.laser-container {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 0; height: 0;
+}
+.laser {
+  position: absolute;
+  height: 1px;
+  transform-origin: 0 0;
+  opacity: 0.6;
+  animation: laser-flicker 3s ease-in-out infinite;
+}
+@keyframes laser-flicker {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+.hero-event-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 6px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  opacity: 0.8;
+}
+
+.hero-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(32px, 5vw, 72px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #ffffff 0%, var(--cyan) 40%, var(--blue) 70%, var(--violet) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 30px rgba(0,245,255,0.4));
+  animation: title-shimmer 6s ease-in-out infinite;
+}
+@keyframes title-shimmer {
+  0%, 100% { filter: drop-shadow(0 0 30px rgba(0,245,255,0.4)); }
+  50% { filter: drop-shadow(0 0 50px rgba(0,245,255,0.7)) drop-shadow(0 0 80px rgba(162,89,255,0.3)); }
+}
+
+.hero-year {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(60px, 10vw, 130px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 4px;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(0,245,255,0.4);
+  position: relative;
+  margin-bottom: 30px;
+}
+.hero-year::after {
+  content: '2026';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  background: linear-gradient(180deg, var(--cyan) 0%, transparent 70%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  opacity: 0.15;
+}
+
+.hero-subtitle {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: clamp(14px, 2vw, 20px);
+  font-weight: 500;
+  color: var(--cyan2);
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+.hero-dept {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: clamp(12px, 1.5vw, 16px);
+  font-weight: 300;
+  color: rgba(232,244,255,0.6);
+  letter-spacing: 1.5px;
+  margin-bottom: 40px;
+}
+
+.hero-tagline {
+  display: inline-block;
+  padding: 14px 36px;
+  background: linear-gradient(135deg, rgba(255,215,0,0.1), rgba(162,89,255,0.1));
+  border: 1px solid rgba(255,215,0,0.3);
+  border-radius: 50px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: clamp(13px, 1.8vw, 18px);
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 1.5px;
+  text-shadow: 0 0 20px rgba(255,215,0,0.5);
+  margin-bottom: 60px;
+  animation: tagline-glow 4s ease-in-out infinite;
+}
+@keyframes tagline-glow {
+  0%, 100% { box-shadow: 0 0 15px rgba(255,215,0,0.15); }
+  50% { box-shadow: 0 0 30px rgba(255,215,0,0.35), 0 0 60px rgba(255,215,0,0.1); }
+}
+@keyframes pulse-glow {
+  0%, 100% { text-shadow: 0 0 10px rgba(0,245,255,0.6); }
+  50% { text-shadow: 0 0 20px rgba(0,245,255,0.9), 0 0 30px rgba(0,245,255,0.5); }
+}
+
+/* Key details strip */
+.hero-details {
+  display: flex;
+  gap: 0;
+  align-items: stretch;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(0,245,255,0.15);
+  border-radius: 12px;
+  overflow: hidden;
+  width: 100%;
+  max-width: 700px;
+}
+.detail-item {
+  flex: 1;
+  padding: 20px 16px;
+  text-align: center;
+  position: relative;
+}
+.detail-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 20%; bottom: 20%;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(0,245,255,0.3), transparent);
+}
+.detail-icon {
+  font-size: 22px;
+  margin-bottom: 6px;
+  display: block;
+}
+.detail-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: rgba(232,244,255,0.4);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 4px;
+}
+.detail-value {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--cyan);
+  text-shadow: var(--glow-cyan);
+  letter-spacing: 0.5px;
+}
+
+/* ============================================================
+   PANEL 2 — HIGHLIGHTS
+   ============================================================ */
+.section-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+.section-tag {
+  display: inline-block;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--violet);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  opacity: 0.8;
+}
+.section-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(22px, 3.5vw, 42px);
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffffff, var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+.section-line {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  margin: 0 auto;
+  box-shadow: var(--glow-cyan);
+}
+
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+.highlight-card {
+  padding: 30px 20px;
+  text-align: center;
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(135deg, rgba(0,50,100,0.3), rgba(0,0,0,0.3));
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+}
+.highlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(0,245,255,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+.highlight-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 30px rgba(0,245,255,0.15);
+}
+.h-icon {
+  font-size: 38px;
+  margin-bottom: 14px;
+  display: block;
+  filter: drop-shadow(0 0 10px rgba(0,245,255,0.5));
+}
+.h-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.h-desc {
+  font-size: 12px;
+  color: rgba(232,244,255,0.5);
+  line-height: 1.5;
+}
+
+/* Card accent lines */
+.card-accent {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+}
+.accent-cyan { background: linear-gradient(90deg, transparent, var(--cyan), transparent); box-shadow: 0 0 10px var(--cyan); }
+.accent-violet { background: linear-gradient(90deg, transparent, var(--violet), transparent); box-shadow: 0 0 10px var(--violet); }
+.accent-gold { background: linear-gradient(90deg, transparent, var(--gold), transparent); box-shadow: 0 0 10px var(--gold); }
+.accent-blue { background: linear-gradient(90deg, transparent, var(--blue), transparent); box-shadow: 0 0 10px var(--blue); }
+
+/* ============================================================
+   PANEL 3 — SCHEDULE TIMELINE
+   ============================================================ */
+.timeline-wrap {
+  position: relative;
+  padding-left: 0;
+}
+
+/* Vertical glow line */
+.timeline-axis {
+  position: absolute;
+  left: 80px;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--cyan), var(--violet), var(--gold), var(--cyan));
+  box-shadow: 0 0 8px var(--cyan), 0 0 20px rgba(0,245,255,0.3);
+  animation: axis-pulse 3s ease-in-out infinite;
+}
+@keyframes axis-pulse {
+  0%, 100% { box-shadow: 0 0 8px var(--cyan), 0 0 20px rgba(0,245,255,0.3); }
+  50% { box-shadow: 0 0 15px var(--cyan), 0 0 40px rgba(0,245,255,0.5), 0 0 60px rgba(0,245,255,0.15); }
+}
+
+.timeline-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  margin-bottom: 20px;
+  position: relative;
+  animation: fade-in 0.5s ease both;
+}
+
+.tl-time {
+  width: 80px;
+  min-width: 80px;
+  text-align: right;
+  padding-right: 24px;
+  padding-top: 14px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--gold);
+  line-height: 1.4;
+  text-shadow: 0 0 10px rgba(255,215,0,0.4);
+}
+
+.tl-node {
+  position: relative;
+  z-index: 2;
+  margin-top: 14px;
+}
+.tl-dot {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--cyan);
+  background: var(--navy);
+  box-shadow: 0 0 10px var(--cyan), 0 0 20px rgba(0,245,255,0.4);
+  position: relative;
+  flex-shrink: 0;
+  animation: dot-pulse 2s ease-in-out infinite;
+}
+@keyframes dot-pulse {
+  0%, 100% { box-shadow: 0 0 6px var(--cyan), 0 0 15px rgba(0,245,255,0.3); }
+  50% { box-shadow: 0 0 12px var(--cyan), 0 0 30px rgba(0,245,255,0.6), 0 0 50px rgba(0,245,255,0.2); }
+}
+.tl-dot.gold { border-color: var(--gold); box-shadow: 0 0 10px var(--gold); }
+.tl-dot.violet { border-color: var(--violet); box-shadow: 0 0 10px var(--violet); }
+.tl-dot.blue { border-color: var(--blue); box-shadow: 0 0 10px var(--blue); }
+.tl-connector {
+  position: absolute;
+  top: 14px; left: 6px;
+  width: 24px; height: 1px;
+  background: linear-gradient(90deg, var(--cyan), transparent);
+}
+
+.tl-content {
+  flex: 1;
+  padding: 12px 20px 12px 28px;
+  margin-left: 0;
+  background: rgba(0,245,255,0.04);
+  border: 1px solid rgba(0,245,255,0.1);
+  border-left: 2px solid rgba(0,245,255,0.3);
+  border-radius: 0 12px 12px 0;
+  transition: background 0.3s ease;
+}
+.tl-content:hover {
+  background: rgba(0,245,255,0.08);
+  border-left-color: var(--cyan);
+}
+.tl-content.special {
+  background: rgba(162,89,255,0.06);
+  border-color: rgba(162,89,255,0.2);
+  border-left-color: var(--violet);
+}
+.tl-content.break {
+  background: rgba(255,215,0,0.04);
+  border-color: rgba(255,215,0,0.1);
+  border-left-color: var(--gold2);
+}
+.tl-content.highlight-blue {
+  background: rgba(26,111,255,0.06);
+  border-color: rgba(26,111,255,0.2);
+  border-left-color: var(--blue);
+}
+
+.tl-event-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 2px;
+  letter-spacing: 0.3px;
+}
+.tl-event-detail {
+  font-size: 12px;
+  color: rgba(232,244,255,0.5);
+}
+.tl-badge {
+  display: inline-block;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.badge-talk { background: rgba(0,245,255,0.15); color: var(--cyan); border: 1px solid rgba(0,245,255,0.3); }
+.badge-break { background: rgba(255,215,0,0.1); color: var(--gold); border: 1px solid rgba(255,215,0,0.2); }
+.badge-special { background: rgba(162,89,255,0.15); color: var(--violet); border: 1px solid rgba(162,89,255,0.3); }
+.badge-quiz { background: rgba(26,111,255,0.15); color: #6699ff; border: 1px solid rgba(26,111,255,0.3); }
+.badge-ceremony { background: rgba(255,100,0,0.12); color: #ff9944; border: 1px solid rgba(255,100,0,0.25); }
+
+/* ============================================================
+   PANEL 4 — AI PHOTOGRAPHY
+   ============================================================ */
+.photo-section {
+  position: relative;
+  padding: 60px 0;
+}
+.photo-bg-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(60px, 12vw, 150px);
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(0,245,255,0.06);
+  pointer-events: none;
+  white-space: nowrap;
+  letter-spacing: 4px;
+}
+.photo-intro {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 50px;
+}
+.photo-intro p {
+  font-size: clamp(13px, 1.5vw, 16px);
+  color: rgba(232,244,255,0.65);
+  line-height: 1.8;
+  font-style: italic;
+}
+
+/* Fake AI photo frames */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+}
+.photo-frame {
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 4/3;
+  border: 1px solid rgba(0,245,255,0.2);
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.photo-frame:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 30px rgba(0,245,255,0.3), 0 10px 40px rgba(0,0,0,0.6);
+}
+.photo-canvas {
+  width: 100%; height: 100%;
+  display: block;
+}
+.photo-label {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 8px 12px;
+  background: linear-gradient(to top, rgba(2,11,24,0.95), transparent);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--cyan);
+}
+
+/* ============================================================
+   PANEL 5 — SPEAKERS
+   ============================================================ */
+.speakers-grid {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.speaker-card {
+  width: 260px;
+  text-align: center;
+  position: relative;
+}
+.speaker-avatar-wrap {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 20px;
+}
+.avatar-ring-outer {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,245,255,0.3);
+  animation: rotate-slow 15s linear infinite;
+}
+.avatar-ring-outer::before {
+  content: '';
+  position: absolute;
+  top: -3px; left: 50%;
+  transform: translateX(-50%);
+  width: 6px; height: 6px;
+  background: var(--cyan);
+  border-radius: 50%;
+  box-shadow: var(--glow-cyan);
+}
+.avatar-ring-middle {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  border: 1px dashed rgba(162,89,255,0.2);
+  animation: rotate-slow 25s linear infinite reverse;
+}
+.avatar-circle {
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(0,50,100,0.8), rgba(20,0,50,0.8));
+  border: 2px solid rgba(0,245,255,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+  box-shadow: 0 0 30px rgba(0,245,255,0.15), inset 0 0 30px rgba(0,0,0,0.5);
+  position: relative;
+  overflow: hidden;
+}
+.avatar-circle::after {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: conic-gradient(from 0deg, transparent 60%, rgba(0,245,255,0.08) 80%, transparent 100%);
+  animation: rotate-slow 8s linear infinite;
+}
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.speaker-name {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+  letter-spacing: 0.3px;
+}
+.speaker-role {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--cyan);
+  letter-spacing: 1.5px;
+  margin-bottom: 6px;
+  text-shadow: 0 0 10px rgba(0,245,255,0.4);
+}
+.speaker-org {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 13px;
+  color: rgba(232,244,255,0.4);
+  margin-bottom: 14px;
+}
+.speaker-tags {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.s-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 1px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(0,245,255,0.2);
+  color: rgba(0,245,255,0.7);
+  background: rgba(0,245,255,0.05);
+}
+
+/* Topic card under speaker */
+.speaker-topic {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: rgba(0,245,255,0.04);
+  border: 1px solid rgba(0,245,255,0.12);
+  border-radius: 10px;
+}
+.topic-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: rgba(232,244,255,0.4);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.topic-text {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--violet);
+}
+
+/* ============================================================
+   PANEL 6 — QUIZ SECTION
+   ============================================================ */
+.quiz-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+}
+@media (max-width: 700px) { .quiz-layout { grid-template-columns: 1fr; } }
+
+.quiz-visual {
+  position: relative;
+  height: 300px;
+}
+.quiz-hexgrid {
+  position: absolute;
+  inset: 0;
+}
+.hex {
+  position: absolute;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  border: 1px solid;
+  transition: all 0.3s ease;
+}
+
+.quiz-topics {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.quiz-topic-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: rgba(0,245,255,0.04);
+  border: 1px solid rgba(0,245,255,0.1);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+.quiz-topic-item:hover {
+  background: rgba(0,245,255,0.08);
+  border-color: rgba(0,245,255,0.25);
+}
+.quiz-topic-icon { font-size: 24px; flex-shrink: 0; }
+.quiz-topic-text {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--white);
+}
+.quiz-topic-sub {
+  font-size: 11px;
+  color: rgba(232,244,255,0.45);
+  margin-top: 1px;
+}
+
+/* ============================================================
+   PANEL 7 — PRIZES
+   ============================================================ */
+.prizes-grid {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.prize-card {
+  width: 240px;
+  text-align: center;
+  padding: 36px 24px 28px;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.prize-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 1.5px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+}
+.prize-card-gold {
+  background: linear-gradient(160deg, rgba(255,215,0,0.12) 0%, rgba(255,150,0,0.08) 50%, rgba(0,0,0,0.3) 100%);
+}
+.prize-card-gold::before { background: linear-gradient(135deg, #ffd700, #ff8c00, #ffd700); }
+.prize-card-silver {
+  background: linear-gradient(160deg, rgba(180,200,220,0.12) 0%, rgba(140,160,180,0.08) 50%, rgba(0,0,0,0.3) 100%);
+}
+.prize-card-silver::before { background: linear-gradient(135deg, #c0c0c0, #808080, #c0c0c0); }
+.prize-card-bronze {
+  background: linear-gradient(160deg, rgba(200,100,50,0.12) 0%, rgba(160,82,45,0.08) 50%, rgba(0,0,0,0.3) 100%);
+}
+.prize-card-bronze::before { background: linear-gradient(135deg, #cd7f32, #8b4513, #cd7f32); }
+
+.prize-rank {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 50px;
+  line-height: 1;
+  margin-bottom: 8px;
+  animation: trophy-float 3s ease-in-out infinite;
+}
+@keyframes trophy-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.prize-medal {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 10px;
+  animation: trophy-float 3s ease-in-out infinite;
+}
+.prize-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+.prize-card-gold .prize-title { color: var(--gold); text-shadow: 0 0 20px rgba(255,215,0,0.7); }
+.prize-card-silver .prize-title { color: #c8d8e8; text-shadow: 0 0 20px rgba(200,216,232,0.5); }
+.prize-card-bronze .prize-title { color: #cd9f6a; text-shadow: 0 0 20px rgba(205,127,50,0.5); }
+
+.prize-desc {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 12px;
+  color: rgba(232,244,255,0.45);
+  margin-bottom: 14px;
+}
+.prize-glow-bar {
+  height: 2px;
+  border-radius: 2px;
+  margin: 0 auto;
+  width: 80%;
+}
+.prize-card-gold .prize-glow-bar { background: linear-gradient(90deg, transparent, var(--gold), transparent); box-shadow: 0 0 8px var(--gold); }
+.prize-card-silver .prize-glow-bar { background: linear-gradient(90deg, transparent, #c0c0c0, transparent); box-shadow: 0 0 8px #c0c0c0; }
+.prize-card-bronze .prize-glow-bar { background: linear-gradient(90deg, transparent, #cd7f32, transparent); box-shadow: 0 0 8px #cd7f32; }
+
+/* Scale gold card up */
+.prize-card-gold { transform: scale(1.06); z-index: 2; }
+
+/* ============================================================
+   PANEL 8 — FOOTER / BACK
+   ============================================================ */
+.footer-section {
+  padding: 60px 0 40px;
+}
+
+.sponsors-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 50px;
+}
+.sponsor-box {
+  width: 140px;
+  height: 100px;
+  border: 1px solid rgba(0,245,255,0.25);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: rgba(232,244,255,0.3);
+  text-align: center;
+  line-height: 1.3;
+  padding: 12px;
+  transition: all 0.3s ease;
+}
+.sponsor-box:hover {
+  border-color: rgba(0,245,255,0.35);
+  background: rgba(0,245,255,0.05);
+  color: var(--cyan);
+}
+
+.footer-bottom {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 40px;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(0,245,255,0.1);
+  border-radius: 20px;
+  margin-bottom: 40px;
+}
+@media (max-width: 700px) {
+  .footer-bottom { grid-template-columns: 1fr; text-align: center; }
+}
+
+.contact-block .contact-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: rgba(232,244,255,0.3);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.contact-block p {
+  font-size: 12px;
+  color: rgba(232,244,255,0.5);
+  margin-bottom: 3px;
+  line-height: 1.5;
+}
+.contact-block a { color: var(--cyan); text-decoration: none; }
+
+/* QR code placeholder */
+.qr-placeholder {
+  width: 110px; height: 110px;
+  background: rgba(255,255,255,0.05);
+  border: 2px solid rgba(0,245,255,0.3);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  margin: 0 auto;
+}
+.qr-inner {
+  width: 70px; height: 70px;
+  background: repeating-conic-gradient(
+    rgba(0,245,255,0.15) 0% 25%, rgba(0,0,0,0) 25% 50%
+  ) 0 0 / 8px 8px;
+  border: 1px solid rgba(0,245,255,0.2);
+}
+.qr-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 7px;
+  letter-spacing: 2px;
+  color: var(--cyan);
+}
+/* Corner markers for QR */
+.qr-placeholder::before, .qr-placeholder::after {
+  content: '';
+  position: absolute;
+  width: 14px; height: 14px;
+  border-color: var(--cyan);
+  border-style: solid;
+}
+.qr-placeholder::before { top: 6px; left: 6px; border-width: 2px 0 0 2px; }
+.qr-placeholder::after { bottom: 6px; right: 6px; border-width: 0 2px 2px 0; }
+
+.social-block .social-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: rgba(232,244,255,0.3);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.social-links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.social-btn {
+  padding: 6px 14px;
+  border: 1px solid rgba(0,245,255,0.2);
+  border-radius: 20px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: rgba(0,245,255,0.6);
+  background: rgba(0,245,255,0.04);
+}
+
+/* Closing line */
+.closing-line {
+  text-align: center;
+  padding: 30px;
+}
+.closing-text {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(18px, 3vw, 36px);
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--gold), var(--cyan), var(--violet));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 2px;
+  text-align: center;
+  animation: closing-glow 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(255,215,0,0.3));
+}
+@keyframes closing-glow {
+  0%, 100% { filter: drop-shadow(0 0 20px rgba(255,215,0,0.3)); }
+  50% { filter: drop-shadow(0 0 40px rgba(0,245,255,0.5)) drop-shadow(0 0 60px rgba(162,89,255,0.3)); }
+}
+
+/* Wave decoration */
+.wave-decoration {
+  width: 100%;
+  height: 60px;
+  position: relative;
+  overflow: hidden;
+  margin: 20px 0;
+}
+.wave-decoration svg { width: 100%; height: 100%; }
+
+/* Optical fiber animation */
+.fiber-container {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin: 30px 0;
+}
+.fiber {
+  width: 2px;
+  border-radius: 2px;
+  animation: fiber-wave 2s ease-in-out infinite;
+}
+@keyframes fiber-wave {
+  0%, 100% { transform: scaleY(0.3); opacity: 0.4; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+/* Fade-in animation */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Section padding */
+.section-pad { padding: 80px 0; }
+
+/* Responsive tweaks */
+@media (max-width: 600px) {
+  .hero { padding: 60px 20px 40px; }
+  .light-orb { width: 240px; height: 240px; }
+  .hero-details { flex-direction: column; }
+  .detail-item:not(:last-child)::after { display: none; }
+  .timeline-axis { left: 60px; }
+  .tl-time { width: 60px; min-width: 60px; }
+}
+
+/* Print styles */
+@media print {
+  body { background: #fff; }
+  #cosmos-canvas, .grid-overlay { display: none; }
+  .brochure { max-width: 100%; }
+}
+
+/* Neon interference pattern decorations */
+.interference {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.06;
+}
+
+/* Stats row */
+.stats-row {
+  display: flex;
+  gap: 1px;
+  background: rgba(0,245,255,0.1);
+  border: 1px solid rgba(0,245,255,0.15);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 60px;
+}
+.stat-item {
+  flex: 1;
+  padding: 20px 10px;
+  text-align: center;
+  background: rgba(0,10,30,0.6);
+  transition: background 0.3s;
+}
+.stat-item:hover { background: rgba(0,245,255,0.06); }
+.stat-num {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(20px, 3vw, 32px);
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: block;
+}
+.stat-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: rgba(232,244,255,0.35);
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+/* Neural network decoration */
+.neural-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+}
+</style>
+</head>
+<body>
+
+<canvas id="cosmos-canvas"></canvas>
+<div class="grid-overlay"></div>
+
+<div class="brochure">
+
+  <!-- ======================== HERO COVER ======================== -->
+  <div class="hero">
+    <div class="hero-badge">✦ UNESCO Recognized Global Event ✦ IDL 2026</div>
+
+    <!-- IDL Logo -->
+    <div style="margin-bottom:30px;">
+      <img src="images/idl_logo.jpg" alt="International Day of Light 2026 Logo" style="max-width:200px;max-height:150px;object-fit:contain;">
+    </div>
+
+    <div class="light-orb">
+      <div class="orb-ring orb-ring-4"></div>
+      <div class="orb-ring orb-ring-3"></div>
+      <div class="orb-ring orb-ring-2"></div>
+      <div class="orb-ring orb-ring-1"></div>
+      <div class="orb-core"></div>
+      <div class="laser-container" id="laserContainer"></div>
+    </div>
+
+    <div class="hero-event-label">◈ International Day of Light ◈</div>
+
+    <h1 class="hero-title">INTERNATIONAL<br>DAY OF LIGHT</h1>
+    <div class="hero-year">2026</div>
+
+    <div class="hero-subtitle">Department of Applied Optics &amp; Photonics</div>
+    <div class="hero-dept">University of Calcutta, Kolkata, India</div>
+
+    <div class="hero-tagline">&ldquo;Exploring the Future of Light, AI &amp; Photonics&rdquo;</div>
+
+    <div class="hero-details">
+      <div class="detail-item">
+        <span class="detail-icon">📅</span>
+        <span class="detail-label">Date</span>
+        <span class="detail-value">16 MAY 2026</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-icon">🏛️</span>
+        <span class="detail-label">Venue</span>
+        <span class="detail-value">AOP, UNIV. OF CALCUTTA</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-icon">⏰</span>
+        <span class="detail-label">Time</span>
+        <span class="detail-value">10:30 AM ONWARDS</span>
+      </div>
+    </div>
+  </div><!-- /hero -->
+
+  <!-- fiber decoration -->
+  <div class="fiber-container">
+    <canvas id="fiber-canvas" width="1100" height="50" style="max-width:100%;display:block;"></canvas>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ======================== STATS ROW ======================== -->
+  <div class="stats-row">
+    <div class="stat-item">
+      <span class="stat-num">5+</span>
+      <span class="stat-label">Sessions</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">2</span>
+      <span class="stat-label">Expert Talks</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">2</span>
+      <span class="stat-label">Competitions</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">7h</span>
+      <span class="stat-label">Programme</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">∞</span>
+      <span class="stat-label">Innovation</span>
+    </div>
+  </div>
+
+  <!-- ======================== HIGHLIGHTS ======================== -->
+  <div class="section-pad">
+    <div class="section-header">
+      <div class="section-tag">✦ Featured Events ✦</div>
+      <h2 class="section-title">Event Highlights</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="highlights-grid">
+      <div class="highlight-card glass">
+        <span class="h-icon">🤖</span>
+        <div class="h-title">AI Photography Contest</div>
+        <div class="h-desc">AI-generated visual storytelling inspired by light, optics &amp; the future</div>
+        <div class="card-accent accent-cyan"></div>
+      </div>
+      <div class="highlight-card glass">
+        <span class="h-icon">🔭</span>
+        <div class="h-title">Optics &amp; Photonics Talks</div>
+        <div class="h-desc">Expert lectures on cutting-edge photonic science and light-based tech</div>
+        <div class="card-accent accent-violet"></div>
+      </div>
+      <div class="highlight-card glass">
+        <span class="h-icon">📡</span>
+        <div class="h-title">RF, Microwave &amp; HFSS</div>
+        <div class="h-desc">Simulation-driven session on RF engineering with ANSYS HFSS</div>
+        <div class="card-accent accent-gold"></div>
+      </div>
+      <div class="highlight-card glass">
+        <span class="h-icon">⚡</span>
+        <div class="h-title">Communication Quiz</div>
+        <div class="h-desc">High-energy quiz spanning photonics, RF, and communication systems</div>
+        <div class="card-accent accent-blue"></div>
+      </div>
+      <div class="highlight-card glass">
+        <span class="h-icon">🔬</span>
+        <div class="h-title">Interactive Science Demos</div>
+        <div class="h-desc">Hands-on optical experiments, holography &amp; laser demonstrations</div>
+        <div class="card-accent accent-cyan"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ======================== SCHEDULE TIMELINE ======================== -->
+  <div class="section-pad">
+    <div class="section-header">
+      <div class="section-tag">✦ Programme ✦</div>
+      <h2 class="section-title">Event Schedule — 16 May 2026</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="timeline-wrap">
+      <div class="timeline-axis"></div>
+
+      <div class="timeline-item">
+        <div class="tl-time">10:30<br>AM</div>
+        <div class="tl-node"><div class="tl-dot gold"></div><div class="tl-connector"></div></div>
+        <div class="tl-content highlight-blue">
+          <span class="tl-badge badge-special">Inauguration</span>
+          <div class="tl-event-title">Inauguration of IDL Celebration</div>
+          <div class="tl-event-detail">Department of Applied Optics &amp; Photonics, University of Calcutta</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-time">11:00<br>11:45</div>
+        <div class="tl-node"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+        <div class="tl-content">
+          <span class="tl-badge badge-talk">Invited Talk</span>
+          <div class="tl-event-title">Talk on Optics &amp; Photonics</div>
+          <div class="tl-event-detail">Keynote lecture by distinguished invited speaker — exploring frontiers of photonic science</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-time">11:45<br>12:00</div>
+        <div class="tl-node"><div class="tl-dot gold"></div><div class="tl-connector"></div></div>
+        <div class="tl-content break">
+          <span class="tl-badge badge-break">Break</span>
+          <div class="tl-event-title">☕ Tea Break</div>
+          <div class="tl-event-detail">Networking &amp; refreshments</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-time">12:00<br>12:45</div>
+        <div class="tl-node"><div class="tl-dot violet"></div><div class="tl-connector"></div></div>
+        <div class="tl-content special">
+          <span class="tl-badge badge-special">Featured</span>
+          <div class="tl-event-title">AI Photography Showcase &amp; Interactive Optics Session</div>
+          <div class="tl-event-detail">Exhibition of AI-generated photographs &amp; live optical demonstration experiments</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-time">12:45<br>1:30</div>
+        <div class="tl-node"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+        <div class="tl-content">
+          <span class="tl-badge badge-talk">Technical Talk</span>
+          <div class="tl-event-title">Technical Talk Session</div>
+          <div class="tl-event-detail">Deep-dive technical presentations on current photonics research</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-time">1:30<br>2:00</div>
+        <div class="tl-node"><div class="tl-dot gold"></div><div class="tl-connector"></div></div>
+        <div class="tl-content break">
+          <span class="tl-badge badge-break">Break</span>
+          <div class="tl-event-title">🍽️ Lunch Break</div>
+          <div class="tl-event-detail">Lunch &amp; informal networking session</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-time">2:00<br>4:00</div>
+        <div class="tl-node"><div class="tl-dot violet"></div><div class="tl-connector"></div></div>
+        <div class="tl-content special">
+          <span class="tl-badge badge-special">ANSYS Session</span>
+          <div class="tl-event-title">RF, Microwave Engineering &amp; HFSS Simulation</div>
+          <div class="tl-event-detail">
+            Mr. Vivek Prakash Yadav (EBU) &amp; Mr. Susruta Narayan Chaudhury (OPBU) — ANSYS India<br>
+            <span style="color:rgba(162,89,255,0.8);font-size:11px;">Comprehensive 2-hour deep dive into EM simulation using ANSYS HFSS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-time">4:00<br>5:00</div>
+        <div class="tl-node"><div class="tl-dot blue"></div><div class="tl-connector"></div></div>
+        <div class="tl-content highlight-blue">
+          <span class="tl-badge badge-quiz">Quiz</span>
+          <div class="tl-event-title">⚡ Quiz on Communication Systems</div>
+          <div class="tl-event-detail">High-stakes inter-disciplinary quiz — photonics, RF, wave optics &amp; communication theory</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-time">5:00<br>PM</div>
+        <div class="tl-node"><div class="tl-dot gold"></div><div class="tl-connector"></div></div>
+        <div class="tl-content">
+          <span class="tl-badge badge-ceremony">Awards</span>
+          <div class="tl-event-title">🏆 Prize Distribution Ceremony</div>
+          <div class="tl-event-detail">Quiz winners &amp; AI Photography Contest prize distribution</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-time">5:30<br>PM</div>
+        <div class="tl-node"><div class="tl-dot gold"></div><div class="tl-connector"></div></div>
+        <div class="tl-content break">
+          <span class="tl-badge badge-ceremony">Closing</span>
+          <div class="tl-event-title">📸 Photo Session &amp; Conclusion Ceremony</div>
+          <div class="tl-event-detail">Official group photograph &amp; formal conclusion of IDL 2026 celebrations</div>
+        </div>
+      </div>
+
+    </div><!-- /timeline -->
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ======================== AI PHOTOGRAPHY ======================== -->
+  <div class="section-pad photo-section">
+    <div class="photo-bg-text">AI</div>
+    <div class="section-header">
+      <div class="section-tag">✦ Creative Competition ✦</div>
+      <h2 class="section-title">AI-Generated Photography<br>Competition</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="photo-intro">
+      <p>Unleash your creativity at the intersection of Artificial Intelligence and Photography. Participants are invited to submit original AI-generated images on the theme of Light, Optics, and Photonics.</p>
+    </div>
+
+    <!-- Information Table -->
+    <div style="margin-top:30px;margin-bottom:30px;">
+      <table style="width:100%;border-collapse:collapse;font-family:'Rajdhani',sans-serif;">
+        <tr style="border-bottom:2px solid rgba(0,245,255,0.25);">
+          <td style="padding:12px 15px;color:var(--cyan);font-weight:600;text-align:left;width:25%;">Theme</td>
+          <td style="padding:12px 15px;color:rgba(232,244,255,0.7);text-align:left;">Light, Optics &amp; Photonics</td>
+        </tr>
+        <tr style="border-bottom:2px solid rgba(0,245,255,0.15);">
+          <td style="padding:12px 15px;color:var(--cyan);font-weight:600;text-align:left;">How to Enter</td>
+          <td style="padding:12px 15px;color:rgba(232,244,255,0.7);text-align:left;">Generate your AI image and send it to the official email (<a href="mailto:aopcustudentchapters@gmail.com" style="color:var(--cyan);text-decoration:none;border-bottom:1px solid var(--cyan);">aopcustudentchapters@gmail.com</a>)</td>
+        </tr>
+        <tr style="border-bottom:2px solid rgba(0,245,255,0.15);">
+          <td style="padding:12px 15px;color:var(--cyan);font-weight:600;text-align:left;">Deadline</td>
+          <td style="padding:12px 15px;color:rgba(232,244,255,0.7);text-align:left;">Submit by 5:30 PM on 15 May 2026</td>
+        </tr>
+        <tr style="border-bottom:2px solid rgba(0,245,255,0.15);">
+          <td style="padding:12px 15px;color:var(--cyan);font-weight:600;text-align:left;">Eligibility</td>
+          <td style="padding:12px 15px;color:rgba(232,244,255,0.7);text-align:left;">Open to all registered participants</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Awards & Recognition Table -->
+    <div style="margin-top:30px;margin-bottom:30px;">
+      <div style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:2px;color:rgba(162,89,255,0.6);margin-bottom:15px;">AWARDS &amp; RECOGNITION</div>
+      <table style="width:100%;border-collapse:collapse;font-family:'Rajdhani',sans-serif;">
+        <tr style="border-bottom:2px solid rgba(0,245,255,0.25);">
+          <td style="padding:12px 15px;color:var(--cyan);font-weight:600;text-align:left;width:20%;">Category</td>
+          <td style="padding:12px 15px;color:var(--cyan);font-weight:600;text-align:left;width:30%;">Award</td>
+          <td style="padding:12px 15px;color:var(--cyan);font-weight:600;text-align:left;">Details</td>
+        </tr>
+        <tr style="border-bottom:2px solid rgba(0,245,255,0.15);">
+          <td style="padding:12px 15px;color:rgba(232,244,255,0.7);text-align:left;">All Participants</td>
+          <td style="padding:12px 15px;color:rgba(232,244,255,0.7);text-align:left;">Certificate of Participation</td>
+          <td style="padding:12px 15px;color:rgba(232,244,255,0.7);text-align:left;">Every participant receives an official participation certificate.</td>
+        </tr>
+        <tr style="border-bottom:2px solid rgba(0,245,255,0.15);">
+          <td style="padding:12px 15px;color:rgba(232,244,255,0.7);text-align:left;">Winners (1st, 2nd, 3rd)</td>
+          <td style="padding:12px 15px;color:rgba(232,244,255,0.7);text-align:left;">Medal + Certificate of Excellence</td>
+          <td style="padding:12px 15px;color:rgba(232,244,255,0.7);text-align:left;">Top entries receive medals and certificates.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- AI Photography Winners Awards -->
+    <div style="margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;">
+      <div style="text-align:center;padding:20px;border:1px solid rgba(255,215,0,0.3);border-radius:12px;background:rgba(255,215,0,0.05);">
+        <div style="font-size:32px;margin-bottom:10px;">🥇</div>
+        <div style="font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:600;color:var(--gold);margin-bottom:10px;">First Prize</div>
+        <div style="color:rgba(232,244,255,0.7);font-size:12px;">Medal + Certificate of Excellence</div>
+      </div>
+      <div style="text-align:center;padding:20px;border:1px solid rgba(200,200,200,0.3);border-radius:12px;background:rgba(200,200,200,0.05);">
+        <div style="font-size:32px;margin-bottom:10px;">🥈</div>
+        <div style="font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:600;color:rgba(200,200,200,0.9);margin-bottom:10px;">Second Prize</div>
+        <div style="color:rgba(232,244,255,0.7);font-size:12px;">Medal + Certificate of Excellence</div>
+      </div>
+      <div style="text-align:center;padding:20px;border:1px solid rgba(205,127,50,0.3);border-radius:12px;background:rgba(205,127,50,0.05);">
+        <div style="font-size:32px;margin-bottom:10px;">🥉</div>
+        <div style="font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:600;color:rgba(205,127,50,0.9);margin-bottom:10px;">Third Prize</div>
+        <div style="color:rgba(232,244,255,0.7);font-size:12px;">Medal + Certificate of Excellence</div>
+      </div>
+    </div>
+
+    <!-- Submission Instructions -->
+    <div style="margin-top:40px;padding:20px;border:1px solid rgba(0,245,255,0.25);border-radius:12px;background:rgba(0,245,255,0.03);">
+      <div style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:2px;color:rgba(0,245,255,0.6);margin-bottom:15px;">SUBMISSION GUIDELINES</div>
+      <div style="font-family:'Rajdhani',sans-serif;color:rgba(232,244,255,0.8);line-height:1.8;">
+        <div style="margin-bottom:12px;"><span style="color:var(--cyan);font-weight:600;">Send your AI-generated image to:</span></div>
+        <div style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--cyan);background:rgba(0,245,255,0.1);padding:10px;border-radius:6px;margin-bottom:15px;word-break:break-all;">aopcustudentchapters@gmail.com</div>
+        <div style="margin-bottom:10px;"><span style="color:var(--cyan);font-weight:600;">Include the following details:</span></div>
+        <div style="margin-left:15px;color:rgba(232,244,255,0.75);">
+          <div>• Your Full Name</div>
+          <div>• College / Institute Name</div>
+          <div>• Year / Semester</div>
+          <div>• Brief description of your AI-generated image (optional)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ======================== SPEAKERS ======================== -->
+  <div class="section-pad">
+    <div class="section-header">
+      <div class="section-tag">✦ Invited Experts ✦</div>
+      <h2 class="section-title">Featured Speakers</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="speakers-grid">
+      <div class="speaker-card">
+        <div class="speaker-avatar-wrap">
+          <div class="avatar-ring-middle"></div>
+          <div class="avatar-ring-outer"></div>
+          <div class="avatar-circle" style="overflow:hidden;"><img src="images/vivek .jpeg" alt="Vivek Prakash Yadav" style="width:100%;height:100%;object-fit:cover;"></div>
+        </div>
+        <div class="speaker-name">Mr. Vivek Prakash Yadav</div>
+        <div class="speaker-role">EBU — ANSYS India</div>
+        <div class="speaker-org">Electronics Business Unit</div>
+        <div class="speaker-tags">
+          <span class="s-tag">RF Engineering</span>
+          <span class="s-tag">HFSS</span>
+          <span class="s-tag">EM Simulation</span>
+        </div>
+        <div class="speaker-topic">
+          <div class="topic-label">Session Topic</div>
+          <div class="topic-text">RF &amp; Microwave Engineering with HFSS</div>
+        </div>
+      </div>
+
+      <div class="speaker-card">
+        <div class="speaker-avatar-wrap">
+          <div class="avatar-ring-middle"></div>
+          <div class="avatar-ring-outer"></div>
+          <div class="avatar-circle" style="overflow:hidden;"><img src="images/susrut.jpeg" alt="Susruta Narayan Chaudhury" style="width:100%;height:100%;object-fit:cover;"></div>
+        </div>
+        <div class="speaker-name">Mr. Susruta Narayan Chaudhury</div>
+        <div class="speaker-role">OPBU — ANSYS India</div>
+        <div class="speaker-org">Optics &amp; Photonics Business Unit</div>
+        <div class="speaker-tags">
+          <span class="s-tag">Photonics</span>
+          <span class="s-tag">Simulation</span>
+          <span class="s-tag">Optics</span>
+        </div>
+        <div class="speaker-topic">
+          <div class="topic-label">Session Topic</div>
+          <div class="topic-text">Photonic Simulation &amp; Design Tools</div>
+        </div>
+      </div>
+
+      <div class="speaker-card">
+        <div class="speaker-avatar-wrap">
+          <div class="avatar-ring-middle"></div>
+          <div class="avatar-ring-outer" style="border-color:rgba(255,215,0,0.4);animation-duration:20s;"></div>
+          <div class="avatar-circle" style="font-size:52px;border-color:rgba(255,215,0,0.4);">🎓</div>
+        </div>
+        <div class="speaker-name">Invited Speaker</div>
+        <div class="speaker-role" style="color:var(--gold);">Guest Keynote</div>
+        <div class="speaker-org">Optics &amp; Photonics Domain</div>
+        <div class="speaker-tags">
+          <span class="s-tag" style="color:var(--gold);border-color:rgba(255,215,0,0.3);">Photonics</span>
+          <span class="s-tag" style="color:var(--gold);border-color:rgba(255,215,0,0.3);">Light Science</span>
+        </div>
+        <div class="speaker-topic">
+          <div class="topic-label">Session Topic</div>
+          <div class="topic-text" style="color:var(--gold);">Optics &amp; Photonics Keynote</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ======================== QUIZ SECTION ======================== -->
+  <div class="section-pad">
+    <div class="section-header">
+      <div class="section-tag">✦ Knowledge Challenge ✦</div>
+      <h2 class="section-title">Communication Systems Quiz</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="quiz-layout">
+      <div class="quiz-visual">
+        <canvas id="quiz-canvas" width="400" height="300" style="max-width:100%;"></canvas>
+      </div>
+      <div class="quiz-topics">
+        <div class="quiz-topic-item">
+          <div class="quiz-topic-icon">🌊</div>
+          <div>
+            <div class="quiz-topic-text">Wave Optics &amp; Photonics</div>
+            <div class="quiz-topic-sub">Interference, diffraction, polarization, fiber optics</div>
+          </div>
+        </div>
+        <div class="quiz-topic-item">
+          <div class="quiz-topic-icon">📡</div>
+          <div>
+            <div class="quiz-topic-text">RF &amp; Microwave Engineering</div>
+            <div class="quiz-topic-sub">Antenna theory, waveguides, transmission lines</div>
+          </div>
+        </div>
+        <div class="quiz-topic-item">
+          <div class="quiz-topic-icon">🔗</div>
+          <div>
+            <div class="quiz-topic-text">Communication Systems</div>
+            <div class="quiz-topic-sub">Modulation, coding, signal processing, networks</div>
+          </div>
+        </div>
+        <div class="quiz-topic-item">
+          <div class="quiz-topic-icon">💻</div>
+          <div>
+            <div class="quiz-topic-text">EM Simulation &amp; HFSS</div>
+            <div class="quiz-topic-sub">Electromagnetic field simulation, S-parameters</div>
+          </div>
+        </div>
+        <div class="quiz-topic-item">
+          <div class="quiz-topic-icon">🤖</div>
+          <div>
+            <div class="quiz-topic-text">AI in Photonics &amp; Sensing</div>
+            <div class="quiz-topic-sub">Machine learning applications in optical systems</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ======================== PRIZES ======================== -->
+  <div class="section-pad">
+    <div class="section-header">
+      <div class="section-tag">✦ Recognition &amp; Awards ✦</div>
+      <h2 class="section-title">Prizes &amp; Rewards</h2>
+      <div class="section-line"></div>
+      <p style="margin-top:14px;font-size:13px;color:rgba(232,244,255,0.45);font-style:italic;">Quiz on Communication Systems &amp; AI Photography Competition</p>
+    </div>
+
+    <!-- Communication Systems Quiz Prizes -->
+    <div style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:2px;color:rgba(162,89,255,0.6);margin-bottom:20px;">❓ COMMUNICATION SYSTEMS QUIZ</div>
+    <div class="prizes-grid">
+      <div class="prize-card prize-card-silver glass">
+        <span class="prize-medal">🥈</span>
+        <div class="prize-title">Second Prize</div>
+        <div class="prize-desc">
+          <div style="font-size:12px;line-height:1.6;margin:8px 0;">ANSYS Coursework<br><span style="font-size:11px;">worth ₹38,250+</span></div>
+          <div style="font-size:12px;line-height:1.6;margin:8px 0;">Amazon Voucher<br><span style="font-size:11px;">worth ₹3,000</span></div>
+        </div>
+        <div class="prize-glow-bar"></div>
+      </div>
+
+      <div class="prize-card prize-card-gold glass">
+        <span class="prize-medal">🥇</span>
+        <div class="prize-title">First Prize</div>
+        <div class="prize-desc">
+          <div style="font-size:12px;line-height:1.6;margin:8px 0;">ANSYS Coursework<br><span style="font-size:11px;">worth ₹38,250+</span></div>
+          <div style="font-size:12px;line-height:1.6;margin:8px 0;">Amazon Voucher<br><span style="font-size:11px;">worth ₹5,000</span></div>
+        </div>
+        <div class="prize-glow-bar"></div>
+      </div>
+
+      <div class="prize-card prize-card-bronze glass">
+        <span class="prize-medal">🥉</span>
+        <div class="prize-title">Third Prize</div>
+        <div class="prize-desc">
+          <div style="font-size:12px;line-height:1.6;margin:8px 0;">ANSYS Coursework<br><span style="font-size:11px;">worth ₹38,250+</span></div>
+          <div style="font-size:12px;line-height:1.6;margin:8px 0;">Amazon Voucher<br><span style="font-size:11px;">worth ₹2,000</span></div>
+        </div>
+        <div class="prize-glow-bar"></div>
+      </div>
+    </div>
+
+    <!-- Special mention badges
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:50px;">
+      <div style="padding:12px 24px;border:1px solid rgba(0,245,255,0.2);border-radius:30px;background:rgba(0,245,255,0.05);">
+        <span style="font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--cyan);">🌟 BEST CREATIVITY AWARD</span>
+      </div>
+      <div style="padding:12px 24px;border:1px solid rgba(162,89,255,0.2);border-radius:30px;background:rgba(162,89,255,0.05);">
+        <span style="font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--violet);">⚡ FASTEST SOLVER AWARD</span>
+      </div>
+      <div style="padding:12px 24px;border:1px solid rgba(255,215,0,0.2);border-radius:30px;background:rgba(255,215,0,0.05);">
+        <span style="font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--gold);">🎨 BEST AI VISUAL AWARD</span>
+      </div>
+    </div>
+  </div> -->
+
+  <div class="divider"></div>
+
+  <!-- ======================== FOOTER ======================== -->
+  <div class="footer-section">
+    <div class="section-header">
+      <div class="section-tag">✦ Partners &amp; Sponsors ✦</div>
+      <h2 class="section-title" style="font-size:clamp(18px,2.5vw,28px);">Supported By</h2>
+    </div>
+
+    <div class="sponsors-row">
+      <div class="sponsor-box"><img src="images/spie-1.png" alt="SPIE Student Chapter" style="max-width:90%;max-height:85px;object-fit:contain;"></div>
+      <div class="sponsor-box"><img src="images/OSI_logo.png" alt="OSI" style="max-width:90%;max-height:85px;object-fit:contain;"></div>
+      <div class="sponsor-box"><img src="images/optica.png" alt="OPTICA Student Chapter" style="max-width:90%;max-height:85px;object-fit:contain;"></div>
+      <div class="sponsor-box"><img src="images/iiclogo-1.webp" alt="IIC Innovation Cell" style="max-width:90%;max-height:85px;object-fit:contain;"></div>
+      <div class="sponsor-box"><img src="images/ansys.jpg" alt="ANSYS Industry Partner" style="max-width:90%;max-height:85px;object-fit:contain;"></div>
+      <div class="sponsor-box"><img src="images/cadfem.webp" alt="CADFEM Technology" style="max-width:90%;max-height:85px;object-fit:contain;"></div>
+      <div class="sponsor-box" style="border-color:rgba(255,215,0,0.3);color:rgba(255,215,0,0.4);"><img src="images/cu logo.jpeg" alt="University of Calcutta" style="max-width:90%;max-height:85px;object-fit:contain;"></div>
+      <!-- <div class="sponsor-box" style="border-style:dashed;opacity:0.4;">YOUR<br>LOGO</div>
+      <div class="sponsor-box" style="border-style:dashed;opacity:0.4;">YOUR<br>LOGO</div> -->
+    </div>
+
+    <div class="footer-bottom glass">
+      <div class="contact-block">
+        <div class="contact-label">Contact &amp; Registration</div>
+        <p>📍 Dept. of Applied Optics &amp; Photonics</p>
+        <p>University of Calcutta, Kolkata</p>
+        <p>West Bengal, India — 700 009</p>
+        <p style="margin-top:8px;">📧 <a href="mailto:aop@caluniv.ac.in" style="color:var(--cyan);text-decoration:none;border-bottom:1px solid var(--cyan);">aop@caluniv.ac.in</a></p>
+        <p>🌐 <a href="http://www.aop.caluniv.ac.in" style="color:var(--cyan);text-decoration:none;border-bottom:1px solid var(--cyan);">www.aop.caluniv.ac.in</a></p>
+        <p>📞 033 2335 2411</p>
+      </div>
+
+      <div style="text-align:center;">
+        <a href="https://forms.gle/JaqN7mg15Hm3zVbBA" target="_blank" style="text-decoration:none;">
+          <img src="images/register.png" alt="Register QR Code" style="max-width:120px;max-height:120px;object-fit:contain;">
+          <div style="margin-top:10px;font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:1.5px;color:var(--cyan);font-weight:600;text-shadow:0 0 10px rgba(0,245,255,0.6);animation:pulse-glow 2s ease-in-out infinite;">CLICK TO REGISTER</div>
+        </a>
+      </div>
+
+      <div class="social-block" style="text-align:right;">
+        <div class="social-label" style="text-align:right;">Follow Us</div>
+        <div class="social-links" style="justify-content:flex-end;">
+          <!-- <div class="social-btn">INSTAGRAM</div> -->
+          <a href="https://www.linkedin.com/school/applied-optics-and-photonics-university-of-calcutta/" target="_blank" style="text-decoration:none;"><div class="social-btn">LINKEDIN</div></a>
+          <!-- <div class="social-btn">YOUTUBE</div>
+          <div class="social-btn">TWITTER/X</div> -->
+        </div>
+        <div style="margin-top:20px;">
+          <div style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;color:rgba(232,244,255,0.3);margin-bottom:8px;">ORGANISED BY</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:600;color:var(--cyan);margin-bottom:2px;">Dept. of Applied Optics &amp; Photonics</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:12px;color:rgba(232,244,255,0.5);">University of Calcutta</div>
+          <div style="margin-top:10px;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:1.5px;color:rgba(162,89,255,0.5);">EST. IN TRADITION OF SCIENTIFIC EXCELLENCE</div>
+        </div>
+      </div>
+    </div><!-- /footer-bottom -->
+
+    <!-- Wave before closing -->
+    <div class="wave-decoration">
+      <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="transparent"/>
+            <stop offset="20%" stop-color="#00f5ff" stop-opacity="0.3"/>
+            <stop offset="50%" stop-color="#a259ff" stop-opacity="0.5"/>
+            <stop offset="80%" stop-color="#ffd700" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="transparent"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,30 C200,10 400,50 600,30 C800,10 1000,50 1200,30" fill="none" stroke="url(#waveGrad)" stroke-width="1.5"/>
+        <path d="M0,40 C150,20 350,55 600,35 C850,15 1050,50 1200,40" fill="none" stroke="url(#waveGrad)" stroke-width="0.5" opacity="0.4"/>
+        <path d="M0,20 C250,5 450,45 600,25 C750,5 950,45 1200,20" fill="none" stroke="url(#waveGrad)" stroke-width="0.5" opacity="0.3"/>
+      </svg>
+    </div>
+
+    <!-- Closing line -->
+    <div class="closing-line">
+      <div class="closing-text">✦ Where Light Meets Intelligence ✦</div>
+      <div style="margin-top:16px;font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:4px;color:rgba(232,244,255,0.2);text-transform:uppercase;">
+        International Day of Light 2026 · AOP · University of Calcutta · 16 May 2026
+      </div>
+    </div>
+
+  </div><!-- /footer-section -->
+
+</div><!-- /brochure -->
+
+
+<script>
+/* ===================================================
+   COSMOS PARTICLE CANVAS
+   =================================================== */
+const canvas = document.getElementById('cosmos-canvas');
+const ctx = canvas.getContext('2d');
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = document.body.scrollHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+const COLORS = ['#00f5ff','#1a6fff','#a259ff','#ffd700','#ffffff'];
+
+// Stars
+const stars = Array.from({length: 300}, () => ({
+  x: Math.random() * canvas.width,
+  y: Math.random() * canvas.height,
+  r: Math.random() * 1.5 + 0.2,
+  a: Math.random(),
+  speed: Math.random() * 0.008 + 0.002,
+  color: COLORS[Math.floor(Math.random() * 2)]
+}));
+
+// Particles
+const particles = Array.from({length: 80}, () => ({
+  x: Math.random() * canvas.width,
+  y: Math.random() * canvas.height,
+  r: Math.random() * 2 + 0.5,
+  vx: (Math.random() - 0.5) * 0.4,
+  vy: (Math.random() - 0.5) * 0.4,
+  color: COLORS[Math.floor(Math.random() * COLORS.length)],
+  a: Math.random() * 0.5 + 0.2
+}));
+
+// Nebula blobs
+const nebulae = Array.from({length: 6}, () => ({
+  x: Math.random() * canvas.width,
+  y: Math.random() * canvas.height,
+  r: Math.random() * 300 + 150,
+  color: ['rgba(0,100,200,0.06)','rgba(100,0,200,0.05)','rgba(0,200,255,0.04)','rgba(200,100,0,0.03)'][Math.floor(Math.random()*4)]
+}));
+
+// Laser beams
+const lasers = Array.from({length: 6}, (_, i) => ({
+  angle: (i / 6) * Math.PI * 2 + Math.random() * 0.5,
+  length: Math.random() * 400 + 200,
+  x: Math.random() * canvas.width,
+  y: Math.random() * 800,
+  color: ['rgba(0,245,255,', 'rgba(162,89,255,', 'rgba(255,215,0,'][Math.floor(Math.random()*3)],
+  speed: (Math.random() - 0.5) * 0.003,
+  a: Math.random() * 0.3 + 0.1
+}));
+
+let frame = 0;
+
+function drawCosmos() {
+  canvas.width = window.innerWidth;
+  canvas.height = document.body.scrollHeight;
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Deep space gradient
+  const bg = ctx.createLinearGradient(0, 0, 0, canvas.height);
+  bg.addColorStop(0, '#020b18');
+  bg.addColorStop(0.3, '#040f22');
+  bg.addColorStop(0.7, '#020b18');
+  bg.addColorStop(1, '#040010');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Nebulae
+  nebulae.forEach(n => {
+    const g = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r);
+    g.addColorStop(0, n.color);
+    g.addColorStop(1, 'transparent');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Stars with twinkle
+  stars.forEach(s => {
+    s.a += s.speed;
+    const alpha = (Math.sin(s.a) + 1) / 2 * 0.8 + 0.1;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = s.color.replace(')', `,${alpha})`).replace('#', 'rgba(').replace('00f5ff', '0,245,255,').replace('1a6fff', '26,111,255,');
+    ctx.fillStyle = s.color + Math.floor(alpha * 255).toString(16).padStart(2,'0');
+    ctx.fill();
+  });
+
+  // Laser beams (near top of document)
+  lasers.forEach(l => {
+    l.angle += l.speed;
+    const x2 = l.x + Math.cos(l.angle) * l.length;
+    const y2 = l.y + Math.sin(l.angle) * l.length;
+    const grad = ctx.createLinearGradient(l.x, l.y, x2, y2);
+    grad.addColorStop(0, l.color + '0)');
+    grad.addColorStop(0.3, l.color + `${l.a})`);
+    grad.addColorStop(1, l.color + '0)');
+    ctx.beginPath();
+    ctx.moveTo(l.x, l.y);
+    ctx.lineTo(x2, y2);
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  });
+
+  // Particles
+  particles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    if (p.x < 0) p.x = canvas.width;
+    if (p.x > canvas.width) p.x = 0;
+    if (p.y < 0) p.y = canvas.height;
+    if (p.y > canvas.height) p.y = 0;
+
+    const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3);
+    g.addColorStop(0, p.color + 'cc');
+    g.addColorStop(1, p.color + '00');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  frame++;
+  requestAnimationFrame(drawCosmos);
+}
+drawCosmos();
+
+/* ===================================================
+   LASER BEAMS FROM ORB
+   =================================================== */
+const laserContainer = document.getElementById('laserContainer');
+const laserAngles = [15, 55, 95, 135, 185, 225, 275, 315];
+const laserColors = ['#00f5ff','#a259ff','#1a6fff','#ffd700','#00f5ff','#a259ff','#1a6fff','#ffd700'];
+laserAngles.forEach((angle, i) => {
+  const laser = document.createElement('div');
+  laser.className = 'laser';
+  const len = 80 + Math.random() * 60;
+  const rad = angle * Math.PI / 180;
+  laser.style.cssText = `
+    width: ${len}px;
+    left: 0; top: 0;
+    transform: rotate(${angle}deg);
+    background: linear-gradient(90deg, ${laserColors[i]}, transparent);
+    animation-delay: ${i * 0.3}s;
+    animation-duration: ${2 + i * 0.4}s;
+    box-shadow: 0 0 4px ${laserColors[i]};
+  `;
+  laserContainer.appendChild(laser);
+});
+
+/* ===================================================
+   FIBER CANVAS DECORATION
+   =================================================== */
+const fiberCanvas = document.getElementById('fiber-canvas');
+if (fiberCanvas) {
+  const fc = fiberCanvas.getContext('2d');
+  const fiberColors = ['#00f5ff','#1a6fff','#a259ff','#ffd700','#00eeff','#7c3aed','#0044cc'];
+  let fFrame = 0;
+  function drawFibers() {
+    fc.clearRect(0, 0, fiberCanvas.width, fiberCanvas.height);
+    const numFibers = 60;
+    for (let i = 0; i < numFibers; i++) {
+      const x = (i / numFibers) * fiberCanvas.width;
+      const phase = fFrame * 0.05 + i * 0.3;
+      const h = 10 + 30 * Math.abs(Math.sin(phase));
+      const alpha = 0.3 + 0.7 * Math.abs(Math.sin(phase));
+      const color = fiberColors[i % fiberColors.length];
+      fc.beginPath();
+      fc.moveTo(x, 25 - h/2);
+      fc.lineTo(x, 25 + h/2);
+      fc.strokeStyle = color + Math.floor(alpha * 200).toString(16).padStart(2,'0');
+      fc.lineWidth = 1.5;
+      fc.lineCap = 'round';
+      fc.stroke();
+
+      // Glow dot at peak
+      const g = fc.createRadialGradient(x, 25 - h/2, 0, x, 25 - h/2, 4);
+      g.addColorStop(0, color + 'aa');
+      g.addColorStop(1, color + '00');
+      fc.fillStyle = g;
+      fc.beginPath();
+      fc.arc(x, 25 - h/2, 4, 0, Math.PI * 2);
+      fc.fill();
+    }
+    fFrame++;
+    requestAnimationFrame(drawFibers);
+  }
+  drawFibers();
+}
+
+/* ===================================================
+   AI PHOTO GRID — GENERATIVE ARTWORK THUMBNAILS
+   =================================================== */
+const photoData = [
+  { title: 'Neural Light Field', subtitle: 'AI · Optics', palette: ['#00f5ff','#1a6fff','#a259ff'] },
+  { title: 'Photonic Crystal', subtitle: 'AI · Photonics', palette: ['#ffd700','#ff6600','#a259ff'] },
+  { title: 'Laser Interference', subtitle: 'AI · Wave Optics', palette: ['#00f5ff','#00ff88','#1a6fff'] },
+  { title: 'Fiber Network', subtitle: 'AI · Communication', palette: ['#a259ff','#ff00aa','#1a6fff'] },
+  { title: 'Quantum Entanglement', subtitle: 'AI · Quantum', palette: ['#ffd700','#00f5ff','#ffffff'] },
+  { title: 'RF Wavefront', subtitle: 'AI · Microwave', palette: ['#00ff88','#1a6fff','#00f5ff'] },
+];
+
+const photoGrid = document.getElementById('photoGrid');
+photoData.forEach(pd => {
+  const frame = document.createElement('div');
+  frame.className = 'photo-frame';
+  const c = document.createElement('canvas');
+  c.className = 'photo-canvas';
+  c.width = 400; c.height = 300;
+  const lbl = document.createElement('div');
+  lbl.className = 'photo-label';
+  lbl.textContent = pd.title + ' · ' + pd.subtitle;
+  frame.appendChild(c);
+  frame.appendChild(lbl);
+  photoGrid.appendChild(frame);
+
+  // Draw generative art on canvas
+  const pc = c.getContext('2d');
+  drawPhotoArt(pc, 400, 300, pd.palette, pd.title);
+});
+
+function drawPhotoArt(pc, w, h, palette, title) {
+  // Background
+  const bg = pc.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, '#020b18');
+  bg.addColorStop(0.5, '#061428');
+  bg.addColorStop(1, '#04040c');
+  pc.fillStyle = bg;
+  pc.fillRect(0, 0, w, h);
+
+  // Interference rings
+  const cx = w * (0.3 + Math.random() * 0.4);
+  const cy = h * (0.3 + Math.random() * 0.4);
+  for (let r = 10; r < Math.max(w,h); r += 18) {
+    const alpha = Math.max(0, 0.4 - r / Math.max(w,h) * 0.5);
+    pc.beginPath();
+    pc.arc(cx, cy, r, 0, Math.PI * 2);
+    pc.strokeStyle = palette[0] + Math.floor(alpha * 200).toString(16).padStart(2,'0');
+    pc.lineWidth = 0.7;
+    pc.stroke();
+  }
+
+  // Laser lines
+  for (let i = 0; i < 12; i++) {
+    const angle = (i / 12) * Math.PI * 2;
+    const len = Math.random() * 150 + 50;
+    const x2 = cx + Math.cos(angle) * len;
+    const y2 = cy + Math.sin(angle) * len;
+    const g = pc.createLinearGradient(cx, cy, x2, y2);
+    g.addColorStop(0, palette[i % palette.length] + 'bb');
+    g.addColorStop(1, palette[i % palette.length] + '00');
+    pc.beginPath();
+    pc.moveTo(cx, cy);
+    pc.lineTo(x2, y2);
+    pc.strokeStyle = g;
+    pc.lineWidth = 0.8 + Math.random();
+    pc.stroke();
+  }
+
+  // Noise particles
+  for (let i = 0; i < 80; i++) {
+    const x = Math.random() * w;
+    const y = Math.random() * h;
+    const r = Math.random() * 2;
+    const alpha = Math.random() * 0.5;
+    pc.beginPath();
+    pc.arc(x, y, r, 0, Math.PI * 2);
+    pc.fillStyle = palette[Math.floor(Math.random()*palette.length)] + Math.floor(alpha * 200).toString(16).padStart(2,'0');
+    pc.fill();
+  }
+
+  // Diffraction grating overlay
+  pc.globalAlpha = 0.08;
+  for (let x = 0; x < w; x += 6) {
+    pc.beginPath();
+    pc.moveTo(x, 0);
+    pc.lineTo(x, h);
+    pc.strokeStyle = palette[1];
+    pc.lineWidth = 0.3;
+    pc.stroke();
+  }
+  pc.globalAlpha = 1;
+
+  // Center glow
+  const cg = pc.createRadialGradient(cx, cy, 0, cx, cy, 40);
+  cg.addColorStop(0, '#ffffff88');
+  cg.addColorStop(0.3, palette[0] + '66');
+  cg.addColorStop(1, 'transparent');
+  pc.fillStyle = cg;
+  pc.beginPath();
+  pc.arc(cx, cy, 40, 0, Math.PI * 2);
+  pc.fill();
+}
+
+/* ===================================================
+   QUIZ CANVAS — Neural/Circuit visual
+   =================================================== */
+const qc = document.getElementById('quiz-canvas');
+if (qc) {
+  const qctx = qc.getContext('2d');
+  qc.width = 400; qc.height = 300;
+
+  // Background
+  const qbg = qctx.createLinearGradient(0, 0, 400, 300);
+  qbg.addColorStop(0, '#020b18');
+  qbg.addColorStop(1, '#06102a');
+  qctx.fillStyle = qbg;
+  qctx.fillRect(0, 0, 400, 300);
+
+  // Neural network nodes
+  const nodes = [
+    // Input layer
+    {x:60,y:60},{x:60,y:120},{x:60,y:180},{x:60,y:240},
+    // Hidden layer 1
+    {x:160,y:80},{x:160,y:140},{x:160,y:200},{x:160,y:260},
+    // Hidden layer 2
+    {x:260,y:60},{x:260,y:120},{x:260,y:180},{x:260,y:240},
+    // Output
+    {x:360,y:100},{x:360,y:150},{x:360,y:200},
+  ];
+
+  // Draw connections
+  const connPairs = [];
+  [0,1,2,3].forEach(i => [4,5,6,7].forEach(j => connPairs.push([i,j])));
+  [4,5,6,7].forEach(i => [8,9,10,11].forEach(j => connPairs.push([i,j])));
+  [8,9,10,11].forEach(i => [12,13,14].forEach(j => connPairs.push([i,j])));
+
+  connPairs.forEach(([a,b]) => {
+    const na = nodes[a], nb = nodes[b];
+    const g = qctx.createLinearGradient(na.x, na.y, nb.x, nb.y);
+    g.addColorStop(0, 'rgba(0,245,255,0.15)');
+    g.addColorStop(1, 'rgba(162,89,255,0.15)');
+    qctx.beginPath();
+    qctx.moveTo(na.x, na.y);
+    qctx.lineTo(nb.x, nb.y);
+    qctx.strokeStyle = g;
+    qctx.lineWidth = 0.5;
+    qctx.stroke();
+  });
+
+  // Draw nodes
+  nodes.forEach((n, i) => {
+    const colors = ['#00f5ff','#a259ff','#1a6fff','#ffd700'];
+    const col = colors[Math.floor(i / 4) % colors.length];
+    const g = qctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, 8);
+    g.addColorStop(0, '#ffffff');
+    g.addColorStop(0.3, col);
+    g.addColorStop(1, 'transparent');
+    qctx.fillStyle = g;
+    qctx.beginPath();
+    qctx.arc(n.x, n.y, 8, 0, Math.PI * 2);
+    qctx.fill();
+
+    qctx.beginPath();
+    qctx.arc(n.x, n.y, 12, 0, Math.PI * 2);
+    qctx.strokeStyle = col + '44';
+    qctx.lineWidth = 1;
+    qctx.stroke();
+  });
+
+  // RF wave arcs top-right
+  for (let r = 20; r < 80; r += 18) {
+    qctx.beginPath();
+    qctx.arc(380, 20, r, Math.PI * 0.5, Math.PI);
+    qctx.strokeStyle = `rgba(255,215,0,${0.4 - r/200})`;
+    qctx.lineWidth = 0.8;
+    qctx.stroke();
+  }
+
+  // Trophy icon
+  qctx.font = '32px serif';
+  qctx.fillText('🏆', 330, 290);
+
+  // Label
+  qctx.fillStyle = 'rgba(0,245,255,0.4)';
+  qctx.font = '9px monospace';
+  qctx.letterSpacing = '2px';
+  qctx.fillText('NEURAL · SIGNAL · OPTICS', 20, 290);
+}
+
+/* ===================================================
+   INTERSECTION OBSERVER — Stagger fade-in
+   =================================================== */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.highlight-card, .timeline-item, .speaker-card, .prize-card, .quiz-topic-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(30px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
